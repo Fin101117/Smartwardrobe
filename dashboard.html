@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<!-- ============================================================
+  SmartWardrobe — Dashboard
+  A Web-Based Smart Wardrobe System
+  Finlay Onyango (226889) | Strathmore Institute, DBIT EC
+
+  The Analytics Module from the system architecture diagram:
+  wardrobe totals, status and category breakdowns, underused
+  spotlight, outfit/feedback activity and in-app notifications.
+  All data comes from the server (js/api.js):
+  GET /api/dashboard + GET /api/notifications.
+============================================================ -->
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SmartWardrobe — Dashboard</title>
+  <meta name="description" content="Your wardrobe at a glance: totals, status breakdown, underused items, outfit activity and alerts." />
+  <link rel="stylesheet" href="css/style.css" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,wght@0,600;0,800;1,600&family=Inter:wght@400;600;700;800&display=swap" rel="stylesheet" />
+</head>
+<body>
+
+  <header class="navbar">
+    <div class="shell nav-inner">
+      <a class="logo" href="index.html">Smart<span>Wardrobe</span></a>
+      <nav class="nav-links" id="navLinks">
+        <a href="index.html">Home</a>
+        <a href="dashboard.html" aria-current="page"><strong>Dashboard</strong></a>
+        <a href="closet.html">My Closet</a>
+        <a href="style.html">Style This Item</a>
+        <a href="outfits.html">Saved Outfits</a>
+        <a href="insights.html">Insights</a>
+        <a href="preferences.html">Preferences</a>
+      </nav>
+      <div class="nav-actions">
+        <span class="live-pill" id="livePill">—</span>
+        <a class="btn btn-outline" id="authLink" href="login.html">Log in</a>
+        <button class="menu-btn" id="menuBtn" aria-label="Open menu">Menu</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="shell">
+    <section class="page-head">
+      <p class="eyebrow">DASHBOARD • ANALYTICS</p>
+      <h1 id="dashHeading">Your wardrobe at a glance.</h1>
+      <p class="lead">Totals, breakdowns and alerts from your own data — the Analytics Module and Notifications service from the system architecture, working on live figures.</p>
+      <div class="stat-row" id="statRow"><!-- filled by js/dashboard.js --></div>
+    </section>
+
+    <section class="panel">
+      <h2>Notifications <span class="muted" id="notifCount"></span></h2>
+      <div id="notifList"></div>
+      <p class="muted" id="notifEmpty" hidden>No alerts right now.</p>
+      <div class="feedback-row">
+        <button class="chip" type="button" id="markReadBtn">Mark all as read</button>
+      </div>
+    </section>
+
+    <section class="panel">
+      <h2>Wardrobe breakdown</h2>
+      <div class="flow-grid">
+        <div>
+          <h3>By status</h3>
+          <div id="statusBreakdown"></div>
+        </div>
+        <div>
+          <h3>By category</h3>
+          <div id="categoryBreakdown"></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="panel">
+      <h2>Spotlight</h2>
+      <div id="spotlight"></div>
+    </section>
+
+    <section class="panel">
+      <h2>Outfit activity</h2>
+      <div class="stat-row" id="activityRow"><!-- filled by js/dashboard.js --></div>
+      <p class="small-note">Likes boost similar items in future suggestions; items from rejected outfits rank lower. Full history is on the Saved Outfits page.</p>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="shell footer-inner">
+      <a class="logo" href="index.html">Smart<span>Wardrobe</span></a>
+      <p>IS Project • Finlay Onyango (226889) • Strathmore Institute • DBIT EC • Supervisor: Mr. Jude Mido</p>
+    </div>
+  </footer>
+
+  <script src="js/api.js"></script>
+  <script src="js/store.js"></script>
+  <script src="js/dashboard.js"></script>
+</body>
+</html>

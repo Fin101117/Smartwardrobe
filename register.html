@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<!-- ============================================================
+  SmartWardrobe — Create account (register.html)
+  A Web-Based Smart Wardrobe System
+  Finlay Onyango (226889) | Strathmore Institute, DBIT EC
+
+  UC8 Register: name + email + password (+ confirm).
+  Creates a User row on the server via the API (js/api.js,
+  key smartwardrobe_users_v1) and logs the user in.
+  Passwords are stored as a hash, never plain text.
+  Full system: POST /api/auth/register, bcrypt on the server,
+  INSERT INTO User (name, email, password_hash).
+============================================================ -->
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SmartWardrobe — Create account</title>
+  <meta name="description" content="Create your SmartWardrobe account." />
+  <link rel="stylesheet" href="css/style.css" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,wght@0,600;0,800;1,600&family=Inter:wght@400;600;700;800&display=swap" rel="stylesheet" />
+</head>
+<body>
+
+  <header class="navbar">
+    <div class="shell nav-inner">
+      <a class="logo" href="index.html">Smart<span>Wardrobe</span></a>
+      <nav class="nav-links" id="navLinks">
+        <a href="index.html">Home</a>
+        <a href="dashboard.html">Dashboard</a>
+        <a href="closet.html">My Closet</a>
+        <a href="style.html">Style This Item</a>
+        <a href="preferences.html">Preferences</a>
+      </nav>
+      <div class="nav-actions">
+        <a class="btn btn-outline" href="login.html">Log in</a>
+        <button class="menu-btn" id="menuBtn" aria-label="Open menu">Menu</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="shell">
+    <section class="page-head">
+      <p class="eyebrow">ACCOUNT • UC8 REGISTER</p>
+      <h1>Create your account.</h1>
+      <p class="lead">One account for your closet, outfits, preferences and feedback.</p>
+    </section>
+
+    <section class="auth-wrap">
+      <div class="auth-card">
+        <h2>Create account</h2>
+        <form id="registerForm" class="auth-form" novalidate>
+          <label>Full name *
+            <input type="text" id="regName" required autocomplete="name" placeholder="e.g. Finlay Onyango" />
+          </label>
+          <label>Email address *
+            <input type="email" id="regEmail" required autocomplete="email" placeholder="you@example.com" />
+          </label>
+          <label>Password * <span class="muted">(at least 8 characters)</span>
+            <span class="password-row">
+              <input type="password" id="regPassword" required autocomplete="new-password" placeholder="Choose a password" />
+              <button class="chip" id="showPasswordBtn" type="button">Show</button>
+            </span>
+          </label>
+          <label>Confirm password *
+            <input type="password" id="regConfirm" required autocomplete="new-password" placeholder="Repeat your password" />
+          </label>
+          <p class="error-msg" id="regError" aria-live="polite" hidden></p>
+          <p class="success-msg" id="regSuccess" aria-live="polite" hidden></p>
+          <button class="btn btn-terracotta" type="submit">Create account →</button>
+        </form>
+        <p class="small-note">Already have an account? <a href="login.html">Log in</a>.</p>
+      </div>
+      <aside class="auth-side">
+        <h3>What your account unlocks</h3>
+        <ul class="checklist">
+          <li><strong>My Closet</strong> — your own items, statuses and wear history</li>
+          <li><strong>Style This Item</strong> — outfits completed from your Clean items</li>
+          <li><strong>Preferences</strong> — colours, styles, fits, items to avoid</li>
+          <li><strong>Saved outfits + feedback</strong> — likes boost similar items, rejects rank items lower</li>
+        </ul>
+      </aside>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="shell footer-inner">
+      <a class="logo" href="index.html">Smart<span>Wardrobe</span></a>
+      <p>IS Project • Finlay Onyango (226889) • Strathmore Institute • DBIT EC • Supervisor: Mr. Jude Mido</p>
+    </div>
+  </footer>
+
+  <script src="js/api.js"></script>
+  <script src="js/store.js"></script>
+  <script src="js/register.js"></script>
+</body>
+</html>

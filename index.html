@@ -1,0 +1,225 @@
+<!DOCTYPE html>
+<!-- ============================================================
+  SmartWardrobe — Home
+  A Web-Based Smart Wardrobe System
+  Finlay Onyango (226889) | Strathmore Institute, DBIT EC
+  Stack: HTML + CSS + JavaScript (VS Code) — Option A
+  How to run: Open the smartwardrobe/ folder in VS Code →
+  Right-click index.html → "Open with Live Server".
+
+  Home maps to the proposal like this:
+  - Hero + Live Status  → Live Wardrobe Status + Style This Item
+  - How it works       → Recommendation flow (Ch. 2 / Ch. 3)
+  - Features grid      → All 7 features in Ch. 1 / Ch. 2
+  - Underused + SDG    → SDG 12 + Underused-Item Discovery
+
+  Data: this page reads/writes the SAME store as My Closet
+  (js/api.js -> PHP API + MySQL). A status change
+  here appears in My Closet, and vice versa.
+============================================================ -->
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SmartWardrobe — Wear what you can actually wear today</title>
+  <meta name="description" content="SmartWardrobe recommends outfits from clothes you already own — only from items that are clean and available right now." />
+  <link rel="stylesheet" href="css/style.css" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,wght@0,600;0,800;1,600&family=Inter:wght@400;600;700;800&display=swap" rel="stylesheet" />
+</head>
+<body>
+
+  <!-- ============ NAVBAR (same on every page) ============ -->
+  <header class="navbar">
+    <div class="shell nav-inner">
+      <a class="logo" href="index.html">Smart<span>Wardrobe</span></a>
+      <nav class="nav-links" id="navLinks">
+        <a href="index.html" aria-current="page"><strong>Home</strong></a>
+        <a href="dashboard.html">Dashboard</a>
+        <a href="closet.html">My Closet</a>
+        <a href="style.html">Style This Item</a>
+        <a href="#live">Live Status</a>
+        <a href="#how">How it works</a>
+        <a href="#features">Features</a>
+        <a href="#sustainability">Sustainability</a>
+      </nav>
+      <div class="nav-actions">
+        <span class="live-pill" id="livePill">—</span>
+        <a class="btn btn-outline" id="authLink" href="login.html">Log in</a>
+        <a class="btn btn-dark" href="register.html">Get Started</a>
+        <button class="menu-btn" id="menuBtn" aria-label="Open menu">Menu</button>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <!-- ============ HERO ============ -->
+    <section class="hero">
+      <div class="shell hero-grid">
+        <div class="hero-copy">
+          <p class="eyebrow">SDG 12 • RESPONSIBLE CONSUMPTION</p>
+          <h1>Wear what’s actually <em>clean, available,</em> and you.</h1>
+          <p class="lead">
+            SmartWardrobe turns your real wardrobe into a live assistant.
+            Add your clothes, mark what’s Clean / Worn / In Laundry,
+            and get outfits built <strong>only</strong> from what you can wear today.
+          </p>
+          <div class="cta-row">
+            <a class="btn btn-terracotta" href="#live">Build My Outfit →</a>
+            <a class="btn btn-outline" href="closet.html">Open My Closet</a>
+          </div>
+          <div class="hero-stats">
+            <div><strong>92M</strong><span>tonnes textile waste / year (UNEP, 2025)</span></div>
+            <div><strong>Live</strong><span>status-aware recommendations</span></div>
+            <div><strong>7</strong><span>core features in this website</span></div>
+          </div>
+          <p class="hero-note">“The system does not only know what clothes you own; it knows what clothes you can actually wear right now.”</p>
+        </div>
+
+        <!-- Hero outfit card — Style This Item preview -->
+        <div class="hero-card">
+          <div class="hero-card-top">
+            <span class="badge">STYLE THIS ITEM • PREVIEW</span>
+            <span class="badge badge-light">Occasion: University</span>
+          </div>
+          <div class="outfit-preview">
+            <div class="item-card">
+              <div class="swatch" style="background:#F5F5F2"></div>
+              <strong>White Oxford Shirt</strong>
+              <small>Selected item • Clean</small>
+            </div>
+            <div class="plus">+</div>
+            <div class="item-card" id="heroTrousers">
+              <div class="swatch" style="background:#2B3A55"></div>
+              <strong>Navy Chinos</strong>
+              <small id="heroTrousersStatus">Clean • Suggested</small>
+            </div>
+            <div class="plus">+</div>
+            <div class="item-card">
+              <div class="swatch" style="background:#7A4A2B"></div>
+              <strong>Brown Loafers</strong>
+              <small>Clean • Suggested</small>
+            </div>
+          </div>
+          <p class="explain"><strong>Why this works:</strong> calm earth tones, comfortable fit profile, and every piece is available now.</p>
+          <div class="feedback-row">
+            <a class="btn btn-outline" href="style.html">Style This Item →</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ LIVE STATUS ============ -->
+    <section class="section" id="live">
+      <div class="shell">
+        <div class="section-head">
+          <p class="section-index">01 / LIVE WARDROBE STATUS</p>
+          <h2>Flip an item to “In Laundry” — watch it leave the recommendation.</h2>
+          <p>This is the distinctive edge of the project. A normal catalogue shows everything. SmartWardrobe only recommends what is Clean.</p>
+        </div>
+        <div class="live-grid">
+          <div class="wardrobe-panel">
+            <h3>My Closet — Today</h3>
+            <p class="muted">Click a status button to change an item. The outfit on the right updates instantly. Changes are saved and shared with My Closet.</p>
+            <div id="wardrobeList" class="wardrobe-list"><!-- filled by js/main.js --></div>
+          </div>
+          <div class="outfit-panel">
+            <h3>Suggested Outfit</h3>
+            <p class="muted" id="outfitMeta">Clean items only</p>
+            <div id="outfitResult" class="outfit-result"><!-- filled by js/main.js --></div>
+            <p class="explain" id="outfitExplain"></p>
+            <div class="feedback-row">
+              <button class="btn btn-dark" id="likeBtn" type="button">Like this outfit</button>
+              <button class="btn btn-outline" id="rejectBtn" type="button">Reject &amp; try another</button>
+            </div>
+            <p class="small-note" id="feedbackMsg" aria-live="polite"></p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ HOW IT WORKS ============ -->
+    <section class="section section-alt" id="how">
+      <div class="shell flow-grid">
+        <div>
+          <p class="section-index">02 / FROM CLOSET TO OUTFIT</p>
+          <h2>Three thoughtful steps. Less morning guesswork.</h2>
+          <p>The recommendation engine starts with your own clothes, then narrows choices with availability, occasion, your preferences and your feedback.</p>
+          <a class="btn btn-dark" href="#features">See what it considers</a>
+        </div>
+        <div class="steps">
+          <article class="step"><div class="step-num">01</div><div><h3>Add &amp; describe</h3><p>Add a photo and tag category, colour, style and fit so each piece becomes useful recommendation data.</p></div></article>
+          <article class="step"><div class="step-num">02</div><div><h3>Set status &amp; preferences</h3><p>Keep pieces marked Clean, Worn, In Laundry or Unavailable. Add preferred colours, fits and combinations to avoid.</p></div></article>
+          <article class="step"><div class="step-num">03</div><div><h3>Get an explained outfit</h3><p>Choose an item or occasion. The system completes the look and tells you why the combination suits your context.</p></div></article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ FEATURES ============ -->
+    <section class="section" id="features">
+      <div class="shell">
+        <div class="section-head">
+          <p class="section-index">03 / WHAT THE SYSTEM DOES</p>
+          <h2>Seven features, one live assistant.</h2>
+        </div>
+        <div class="feature-grid">
+          <article class="feature"><h3>Live Wardrobe Status</h3><p>Clean / Worn / In Laundry / Unavailable. Worn or unavailable items are excluded from recommendations.</p><span class="tag">Core gap</span></article>
+          <article class="feature"><h3>Style This Item</h3><p>Pick one item — e.g. trousers — and the system completes the outfit with compatible available tops, shoes and accessories.</p><span class="tag">Signature</span></article>
+          <article class="feature"><h3>Personal Preference Engine</h3><p>Preferred colours, styles and fits — plus items or combinations to avoid — shape every future suggestion.</p><span class="tag">Personalisation</span></article>
+          <article class="feature"><h3>Body-Shape &amp; Fit Profile</h3><p>Voluntary fit profile. The system prioritises suitable combinations from your stated preferences — no rigid judgements.</p><span class="tag">Inclusive</span></article>
+          <article class="feature"><h3>Occasion Filter</h3><p>Filter for university, interview, casual outing or formal event — built only from items marked Clean.</p><span class="tag">Context</span></article>
+          <article class="feature"><h3>Wardrobe Learning</h3><p>Like, reject or save outfits. Items similar to outfits you liked score higher next time, and items from rejected outfits rank lower.</p><span class="tag">Learning</span></article>
+          <article class="feature"><h3>Underused-Item Discovery</h3><p>Rarely worn pieces are surfaced and proposed in new combinations — more value from what you already own.</p><span class="tag">SDG 12</span></article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ SUSTAINABILITY / UNDERUSED ============ -->
+    <section class="section section-alt" id="sustainability">
+      <div class="shell sustain-grid">
+        <div>
+          <p class="section-index">04 / SDG 12 • RESPONSIBLE CONSUMPTION</p>
+          <h2>Rediscover the forgotten part of your wardrobe.</h2>
+          <p>Clothes that are rarely seen are easy to forget — then we buy similar items again. SmartWardrobe makes underused pieces visible and proposes them in outfits you’ll actually wear.</p>
+          <ul class="checklist">
+            <li>Wear-history shows which items you haven’t worn in 30+ days</li>
+            <li>Recommendations boost underused items when they fit the occasion</li>
+            <li>Less unnecessary shopping → less textile waste</li>
+          </ul>
+        </div>
+        <div class="underused-card">
+          <span class="badge">UNDERUSED SPOTLIGHT</span>
+          <div class="swatch large" style="background:#6B7A4A"></div>
+          <h3>Olive Overshirt</h3>
+          <p>Last worn: 42 days ago • Clean • Available</p>
+          <p class="explain">Suggested today with your white tee + navy chinos for a casual outing.</p>
+          <a class="btn btn-terracotta" href="style.html">Style it →</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ CTA ============ -->
+    <section class="cta">
+      <div class="shell cta-inner">
+        <h2>Stop staring at a full wardrobe with nothing to wear.</h2>
+        <p>Build your digital closet in minutes — and get your first available outfit today.</p>
+        <a class="btn btn-terracotta" href="register.html">Create free account</a>
+        <p class="small-note">No shopping • No retail links</p>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="shell footer-inner">
+      <a class="logo" href="index.html">Smart<span>Wardrobe</span></a>
+      <p>IS Project • Finlay Onyango (226889) • Strathmore Institute • DBIT EC • Supervisor: Mr. Jude Mido</p>
+      <p class="small-note">Rule-based recommendation engine • HTML / CSS / JavaScript • Full-system design: Node.js + MySQL (Ch. 4)</p>
+    </div>
+  </footer>
+
+  <script src="js/api.js"></script>
+  <script src="js/store.js"></script>
+  <script src="js/main.js"></script>
+</body>
+</html>

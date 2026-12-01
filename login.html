@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<!-- ============================================================
+  SmartWardrobe — Log in (login.html)
+  A Web-Based Smart Wardrobe System
+  Finlay Onyango (226889) | Strathmore Institute, DBIT EC
+
+  UC8 Login: email + password. On success, saves a session
+  and goes to My Closet. On failure, one generic message —
+  it does not say whether the email or password was wrong.
+  Users come from Register (register.html) — no seeded account.
+  Data: the server (PHP API + MySQL) via js/api.js.
+  Full system: POST /api/auth/login, server checks
+  bcrypt(password_hash) in the User table, returns a session.
+============================================================ -->
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SmartWardrobe — Log in</title>
+  <meta name="description" content="Log in to SmartWardrobe to open your closet and get outfits from Clean items only." />
+  <link rel="stylesheet" href="css/style.css" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,wght@0,600;0,800;1,600&family=Inter:wght@400;600;700;800&display=swap" rel="stylesheet" />
+</head>
+<body>
+
+  <header class="navbar">
+    <div class="shell nav-inner">
+      <a class="logo" href="index.html">Smart<span>Wardrobe</span></a>
+      <nav class="nav-links" id="navLinks">
+        <a href="index.html">Home</a>
+        <a href="dashboard.html">Dashboard</a>
+        <a href="closet.html">My Closet</a>
+        <a href="style.html">Style This Item</a>
+        <a href="preferences.html">Preferences</a>
+      </nav>
+      <div class="nav-actions">
+        <a class="btn btn-outline" href="login.html" aria-current="page"><strong>Log in</strong></a>
+        <button class="menu-btn" id="menuBtn" aria-label="Open menu">Menu</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="shell">
+    <section class="page-head">
+      <p class="eyebrow">ACCOUNT • UC8 LOG IN</p>
+      <h1>Welcome back.</h1>
+      <p class="lead">Log in to open <strong>My Closet</strong> and get outfits built only from what is Clean and available today.</p>
+    </section>
+
+    <section class="auth-wrap">
+      <div class="auth-card">
+        <h2>Log in</h2>
+
+        <div id="alreadyBox" class="info-box" hidden>
+          <p id="alreadyText"></p>
+          <div class="feedback-row">
+            <a class="btn btn-dark" href="closet.html">Go to My Closet →</a>
+            <button class="btn btn-outline" id="logoutBtn" type="button">Log out</button>
+          </div>
+        </div>
+
+        <form id="loginForm" class="auth-form" novalidate>
+          <label>Email address *
+            <input type="email" id="loginEmail" required autocomplete="email" placeholder="you@example.com" />
+          </label>
+          <label>Password *
+            <span class="password-row">
+              <input type="password" id="loginPassword" required autocomplete="current-password" placeholder="Your password" />
+              <button class="chip" id="showPasswordBtn" type="button" aria-label="Show password">Show</button>
+            </span>
+          </label>
+          <label class="check-row">
+            <input type="checkbox" id="rememberMe" /> Keep me logged in on this browser
+          </label>
+          <p class="error-msg" id="loginError" aria-live="polite" hidden></p>
+          <p class="success-msg" id="loginSuccess" aria-live="polite" hidden></p>
+          <button class="btn btn-terracotta" type="submit">Log in →</button>
+        </form>
+
+        <p class="small-note">No account yet? <a href="register.html">Create an account</a>.<br />
+        Forgot password? Not in this version — in the full system it is a <code>POST /api/auth/forgot-password</code> email reset.</p>
+      </div>
+
+      <aside class="auth-side">
+        <h3>What logging in unlocks</h3>
+        <ul class="checklist">
+          <li><strong>My Closet</strong> — your own items, statuses and wear history</li>
+          <li><strong>Style This Item</strong> — outfits completed from your Clean items</li>
+          <li><strong>Saved outfits + feedback</strong> — likes boost similar items, rejects rank items lower</li>
+        </ul>
+        <p class="explain"><strong>Note:</strong> login proves whose wardrobe this is. The recommendation rule never changes — only Clean items are suggested, whoever is logged in.</p>
+      </aside>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="shell footer-inner">
+      <a class="logo" href="index.html">Smart<span>Wardrobe</span></a>
+      <p>IS Project • Finlay Onyango (226889) • Strathmore Institute • DBIT EC • Supervisor: Mr. Jude Mido</p>
+    </div>
+  </footer>
+
+  <script src="js/api.js"></script>
+  <script src="js/store.js"></script>
+  <script src="js/login.js"></script>
+</body>
+</html>

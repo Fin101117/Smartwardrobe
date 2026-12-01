@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<!-- ============================================================
+  SmartWardrobe — Style This Item
+  A Web-Based Smart Wardrobe System
+  Finlay Onyango (226889) | Strathmore Institute, DBIT EC
+
+  Signature workflow:
+  1. Pick ONE starting item (from My Closet — loaded from the server).
+  2. Choose an occasion. The system completes the outfit from
+     Clean items only, filling missing categories.
+  3. Explain why each piece was picked, list what was excluded,
+     and record Like / Reject / Save feedback.
+
+  Core rule (same everywhere): only Clean items can be recommended.
+  If the starting item itself is not Clean, no outfit is built.
+  In the full system this page calls GET /api/items and
+  POST /api/outfits, and feedback becomes INSERT INTO Feedback.
+============================================================ -->
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SmartWardrobe — Style This Item</title>
+  <meta name="description" content="Pick one item and SmartWardrobe completes the outfit from Clean items only." />
+  <link rel="stylesheet" href="css/style.css" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,wght@0,600;0,800;1,600&family=Inter:wght@400;600;700;800&display=swap" rel="stylesheet" />
+</head>
+<body>
+
+  <header class="navbar">
+    <div class="shell nav-inner">
+      <a class="logo" href="index.html">Smart<span>Wardrobe</span></a>
+      <nav class="nav-links" id="navLinks">
+        <a href="index.html">Home</a>
+        <a href="dashboard.html">Dashboard</a>
+        <a href="closet.html">My Closet</a>
+        <a href="style.html" aria-current="page"><strong>Style This Item</strong></a>
+        <a href="outfits.html">Saved Outfits</a>
+        <a href="insights.html">Insights</a>
+        <a href="preferences.html">Preferences</a>
+      </nav>
+      <div class="nav-actions">
+        <span class="live-pill" id="livePill">—</span>
+        <a class="btn btn-outline" id="authLink" href="login.html">Log in</a>
+        <button class="menu-btn" id="menuBtn" aria-label="Open menu">Menu</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="shell">
+    <section class="page-head">
+      <p class="eyebrow">STYLE THIS ITEM • SIGNATURE WORKFLOW</p>
+      <h1>Pick one item. We complete the outfit.</h1>
+      <p class="lead">Start with a piece you want to wear. SmartWardrobe fills the rest — <strong>only from Clean items</strong> — and tells you why each piece was chosen.</p>
+    </section>
+
+    <section class="panel">
+      <h2>1 · Start with an item</h2>
+      <p class="muted">Items come from My Closet. Add something there first if your wardrobe is empty here. Coming from My Closet? Your pick is pre-selected.</p>
+      <div class="filter-row">
+        <label>Starting item
+          <select id="startItem"></select>
+        </label>
+        <label>Occasion
+          <select id="occasion">
+            <option value="All">Any occasion</option>
+            <option value="University">University</option>
+            <option value="Casual outing">Casual outing</option>
+            <option value="Formal">Formal</option>
+            <option value="Interview">Interview</option>
+          </select>
+        </label>
+        <button class="btn btn-terracotta" id="buildBtn" type="button">Complete my outfit →</button>
+        <button class="btn btn-outline" id="tryAnotherBtn" type="button">Try another combination</button>
+      </div>
+      <p class="small-note" id="startNote" aria-live="polite"></p>
+    </section>
+
+    <section class="panel">
+      <h2>2 · Completed outfit</h2>
+      <div id="outfitGrid" class="closet-grid"><!-- filled by js/style.js --></div>
+      <p class="muted" id="outfitEmpty">Choose a starting item and occasion above, then press “Complete my outfit”.</p>
+      <p class="explain" id="outfitExplain" hidden></p>
+      <p class="small-note" id="excludedNote"></p>
+      <div class="feedback-row">
+        <button class="btn btn-dark" id="likeBtn" type="button">✓ Like this outfit</button>
+        <button class="btn btn-outline" id="rejectBtn" type="button">✕ Reject &amp; try another</button>
+        <button class="btn btn-outline" id="saveBtn" type="button">♡ Save outfit</button>
+      </div>
+      <p class="small-note" id="feedbackMsg" aria-live="polite"></p>
+    </section>
+
+    <section class="panel">
+      <h2>Saved outfits <span id="savedCount"></span></h2>
+      <p class="muted">Saved to your account on the server. See <a href="outfits.html">Saved Outfits</a> for the full history.</p>
+      <div id="savedList"></div>
+    </section>
+
+    <p class="small-note">Next: <code>outfits.html</code> — saved outfits + Like / Reject history.</p>
+  </main>
+
+  <footer class="footer">
+    <div class="shell footer-inner">
+      <a class="logo" href="index.html">Smart<span>Wardrobe</span></a>
+      <p>IS Project • Finlay Onyango (226889) • Strathmore Institute • DBIT EC • Supervisor: Mr. Jude Mido</p>
+    </div>
+  </footer>
+
+  <script src="js/api.js"></script>
+  <script src="js/store.js"></script>
+  <script src="js/style.js"></script>
+</body>
+</html>

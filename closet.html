@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<!-- ============================================================
+  SmartWardrobe — My Closet
+  A Web-Based Smart Wardrobe System
+  Finlay Onyango (226889) | Strathmore Institute, DBIT EC
+  Stack: HTML + CSS + JavaScript (VS Code)
+
+  What this page does (Ch. 3 / ClothingItem):
+  - Add an item: name, category, colour, fit, style, status, photo
+  - Change status: Clean / Worn / In Laundry / Unavailable
+  - Filter by status / category, search by name
+  - Delete an item, reset to starter wardrobe
+  - "Style This Item" sends the pick to style.html
+
+  Data: the server (PHP API + MySQL) via js/api.js.
+  Changes here appear on Home, and vice versa.
+  Status rule (same everywhere): only Clean items can be recommended.
+============================================================ -->
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SmartWardrobe — My Closet</title>
+  <meta name="description" content="Manage your wardrobe: add, tag, and set Clean / Worn / In Laundry / Unavailable status." />
+  <link rel="stylesheet" href="css/style.css" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,wght@0,600;0,800;1,600&family=Inter:wght@400;600;700;800&display=swap" rel="stylesheet" />
+</head>
+<body>
+
+  <!-- ============ NAVBAR (same on every page) ============ -->
+  <header class="navbar">
+    <div class="shell nav-inner">
+      <a class="logo" href="index.html">Smart<span>Wardrobe</span></a>
+      <nav class="nav-links" id="navLinks">
+        <a href="index.html">Home</a>
+        <a href="dashboard.html">Dashboard</a>
+        <a href="closet.html" aria-current="page"><strong>My Closet</strong></a>
+        <a href="style.html">Style This Item</a>
+        <a href="outfits.html">Saved Outfits</a>
+        <a href="insights.html">Insights</a>
+        <a href="preferences.html">Preferences</a>
+      </nav>
+      <div class="nav-actions">
+        <span class="live-pill" id="livePill">—</span>
+        <a class="btn btn-outline" id="authLink" href="login.html">Log in</a>
+        <button class="menu-btn" id="menuBtn" aria-label="Open menu">Menu</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="shell">
+    <section class="page-head">
+      <p class="eyebrow">MY CLOSET • CLOTHINGITEM</p>
+      <h1>Your wardrobe, with live status.</h1>
+      <p class="lead">Add what you own, tag it once, then keep its status honest. Only <strong>Clean</strong> items can appear in outfit suggestions.</p>
+      <div class="stat-row" id="statRow"><!-- filled by js/closet.js --></div>
+    </section>
+
+    <!-- ============ ADD ITEM FORM ============ -->
+    <section class="panel">
+      <h2 id="formHeading">Add an item</h2>
+      <p class="muted">Fields map to the <code>ClothingItem</code> table: name, category, colour, fit, style, status, photo, last worn.</p>
+      <form id="addForm" class="add-form">
+        <label>Item name *
+          <input type="text" id="fName" required placeholder="e.g. White Oxford Shirt" />
+        </label>
+        <label>Category *
+          <select id="fCategory" required>
+            <option value="Top">Top</option>
+            <option value="Bottom">Bottom</option>
+            <option value="Shoes">Shoes</option>
+            <option value="Outerwear">Outerwear</option>
+            <option value="Accessory">Accessory</option>
+          </select>
+        </label>
+        <label>Colour
+          <input type="text" id="fColour" placeholder="e.g. Navy" />
+        </label>
+        <label>Colour swatch
+          <input type="color" id="fSwatch" value="#2B3A55" />
+        </label>
+        <label>Fit
+          <select id="fFit">
+            <option value="">— Any —</option>
+            <option>Relaxed</option>
+            <option>Regular</option>
+            <option>Slim</option>
+            <option>Oversized</option>
+          </select>
+        </label>
+        <label>Style
+          <select id="fStyle">
+            <option value="">— Any —</option>
+            <option>Casual</option>
+            <option>Smart-casual</option>
+            <option>Formal</option>
+            <option>Sporty</option>
+          </select>
+        </label>
+        <label>Status
+          <select id="fStatus">
+            <option>Clean</option>
+            <option>Worn</option>
+            <option>In Laundry</option>
+            <option>Unavailable</option>
+          </select>
+        </label>
+        <label>Photo (optional)
+          <input type="file" id="fPhoto" accept="image/*" />
+        </label>
+        <button class="btn btn-terracotta" type="submit" id="submitBtn">Add to My Closet →</button>
+      </form>
+      <p class="small-note" id="formMsg" aria-live="polite"></p>
+    </section>
+
+    <!-- ============ FILTERS ============ -->
+    <section class="panel">
+      <div class="filter-row">
+        <label>Search <input type="search" id="fSearch" placeholder="Search by name…" /></label>
+        <label>Status
+          <select id="fStatusFilter">
+            <option value="All">All statuses</option>
+            <option>Clean</option>
+            <option>Worn</option>
+            <option>In Laundry</option>
+            <option>Unavailable</option>
+          </select>
+        </label>
+        <label>Category
+          <select id="fCategoryFilter">
+            <option value="All">All categories</option>
+            <option>Top</option>
+            <option>Bottom</option>
+            <option>Shoes</option>
+            <option>Outerwear</option>
+            <option>Accessory</option>
+          </select>
+        </label>
+        <button class="btn btn-outline" id="resetBtn" type="button">Reset starter wardrobe</button>
+      </div>
+    </section>
+
+    <!-- ============ ITEM GRID ============ -->
+    <section class="panel">
+      <h2 id="gridHeading">Items</h2>
+      <div id="closetGrid" class="closet-grid"><!-- filled by js/closet.js --></div>
+      <p class="muted" id="emptyMsg" hidden>No items match these filters. Try clearing the search, or add a new item above.</p>
+    </section>
+
+    <p class="small-note">Next: <code>style.html</code> — pick one item here (“Style This Item”) and the system completes the outfit from Clean items only.</p>
+  </main>
+
+  <footer class="footer">
+    <div class="shell footer-inner">
+      <a class="logo" href="index.html">Smart<span>Wardrobe</span></a>
+      <p>IS Project • Finlay Onyango (226889) • Strathmore Institute • DBIT EC • Supervisor: Mr. Jude Mido</p>
+    </div>
+  </footer>
+
+  <script src="js/api.js"></script>
+  <script src="js/store.js"></script>
+  <script src="js/closet.js"></script>
+</body>
+</html>

@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<!-- ============================================================
+  SmartWardrobe — Insights
+  A Web-Based Smart Wardrobe System
+  Finlay Onyango (226889) | Strathmore Institute, DBIT EC
+
+  SDG 12 page: underused-item discovery + wear history +
+  available-now view. All data comes from the server (PHP application layer + MySQL database)
+  (js/api.js). Underused = not worn for 30+ days (server, from last_worn_date).
+  In the full system: WHERE last_worn_date <= DATE_SUB(CURDATE(),
+  INTERVAL 30 DAY) on the ClothingItem table.
+============================================================ -->
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SmartWardrobe — Insights</title>
+  <meta name="description" content="Underused items, wear history, and what is available right now." />
+  <link rel="stylesheet" href="css/style.css" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,wght@0,600;0,800;1,600&family=Inter:wght@400;600;700;800&display=swap" rel="stylesheet" />
+</head>
+<body>
+
+  <header class="navbar">
+    <div class="shell nav-inner">
+      <a class="logo" href="index.html">Smart<span>Wardrobe</span></a>
+      <nav class="nav-links" id="navLinks">
+        <a href="index.html">Home</a>
+        <a href="dashboard.html">Dashboard</a>
+        <a href="closet.html">My Closet</a>
+        <a href="style.html">Style This Item</a>
+        <a href="outfits.html">Saved Outfits</a>
+        <a href="insights.html" aria-current="page"><strong>Insights</strong></a>
+        <a href="preferences.html">Preferences</a>
+      </nav>
+      <div class="nav-actions">
+        <span class="live-pill" id="livePill">—</span>
+        <a class="btn btn-outline" id="authLink" href="login.html">Log in</a>
+        <button class="menu-btn" id="menuBtn" aria-label="Open menu">Menu</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="shell">
+    <section class="page-head">
+      <p class="eyebrow">INSIGHTS • SDG 12 • UNDERUSED DISCOVERY</p>
+      <h1>What are you actually wearing?</h1>
+      <p class="lead">Rarely worn pieces are easy to forget — then we buy similar items again. These insights make underused pieces visible so you get more value from what you already own.</p>
+      <div class="stat-row" id="statRow"><!-- filled by js/insights.js --></div>
+    </section>
+
+    <section class="panel">
+      <h2>Underused spotlight — not worn in 30+ days</h2>
+      <p class="muted">These items get a discovery boost in Style This Item when they fit the occasion.</p>
+      <div id="underusedGrid" class="closet-grid"></div>
+      <p class="muted" id="underusedEmpty" hidden>No underused items right now. Everything has been worn in the last 30 days.</p>
+    </section>
+
+    <section class="panel">
+      <h2>Available now — Clean items</h2>
+      <p class="muted">Only these items can appear in outfit suggestions today.</p>
+      <div id="availableGrid" class="closet-grid"></div>
+      <p class="muted" id="availableEmpty" hidden>No Clean items right now. Mark something Clean in My Closet.</p>
+    </section>
+
+    <section class="panel">
+      <h2>Wear history — longest unworn first</h2>
+      <div id="historyList"></div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="shell footer-inner">
+      <a class="logo" href="index.html">Smart<span>Wardrobe</span></a>
+      <p>IS Project • Finlay Onyango (226889) • Strathmore Institute • DBIT EC • Supervisor: Mr. Jude Mido</p>
+    </div>
+  </footer>
+
+  <script src="js/api.js"></script>
+  <script src="js/store.js"></script>
+  <script src="js/insights.js"></script>
+</body>
+</html>

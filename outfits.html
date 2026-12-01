@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<!-- ============================================================
+  SmartWardrobe — Saved Outfits
+  A Web-Based Smart Wardrobe System
+  Finlay Onyango (226889) | Strathmore Institute, DBIT EC
+
+  Reads saved outfits from the server (js/api.js,
+  key smartwardrobe_saved_outfits_v1) — written by style.html.
+  Filter by feedback (liked / rejected / saved), clear history.
+  In the full system: Outfit + Feedback tables, GET /api/outfits.
+============================================================ -->
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SmartWardrobe — Saved Outfits</title>
+  <meta name="description" content="Your saved outfits and Like / Reject history." />
+  <link rel="stylesheet" href="css/style.css" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,wght@0,600;0,800;1,600&family=Inter:wght@400;600;700;800&display=swap" rel="stylesheet" />
+</head>
+<body>
+
+  <header class="navbar">
+    <div class="shell nav-inner">
+      <a class="logo" href="index.html">Smart<span>Wardrobe</span></a>
+      <nav class="nav-links" id="navLinks">
+        <a href="index.html">Home</a>
+        <a href="dashboard.html">Dashboard</a>
+        <a href="closet.html">My Closet</a>
+        <a href="style.html">Style This Item</a>
+        <a href="outfits.html" aria-current="page"><strong>Saved Outfits</strong></a>
+        <a href="insights.html">Insights</a>
+        <a href="preferences.html">Preferences</a>
+      </nav>
+      <div class="nav-actions">
+        <span class="live-pill" id="livePill">—</span>
+        <a class="btn btn-outline" id="authLink" href="login.html">Log in</a>
+        <button class="menu-btn" id="menuBtn" aria-label="Open menu">Menu</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="shell">
+    <section class="page-head">
+      <p class="eyebrow">SAVED OUTFITS • OUTFIT + FEEDBACK</p>
+      <h1>Outfits you kept, and what you thought of them.</h1>
+      <p class="lead">Every Like, Reject and Save from Style This Item lands here. Your feedback is how the system learns what you actually wear.</p>
+      <div class="stat-row" id="statRow"><!-- filled by js/outfits.js --></div>
+    </section>
+
+    <section class="panel">
+      <div class="filter-row">
+        <label>Filter
+          <select id="fFeedback">
+            <option value="All">All feedback</option>
+            <option value="saved">Saved</option>
+            <option value="liked">Liked</option>
+            <option value="rejected">Rejected</option>
+          </select>
+        </label>
+        <button class="btn btn-outline" id="clearBtn" type="button">Clear history</button>
+        <a class="btn btn-terracotta" href="style.html">Style another outfit →</a>
+      </div>
+    </section>
+
+    <section class="panel">
+      <h2 id="listHeading">Outfits</h2>
+      <div id="outfitList"></div>
+      <p class="muted" id="emptyMsg" hidden>No outfits in this filter yet. Go to Style This Item, build an outfit, and Like / Reject / Save it.</p>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="shell footer-inner">
+      <a class="logo" href="index.html">Smart<span>Wardrobe</span></a>
+      <p>IS Project • Finlay Onyango (226889) • Strathmore Institute • DBIT EC • Supervisor: Mr. Jude Mido</p>
+    </div>
+  </footer>
+
+  <script src="js/api.js"></script>
+  <script src="js/store.js"></script>
+  <script src="js/outfits.js"></script>
+</body>
+</html>

@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<!-- ============================================================
+  SmartWardrobe — Administrator
+  A Web-Based Smart Wardrobe System
+  Finlay Onyango (226889) | Strathmore Institute, DBIT EC
+
+  The Administrator actor from Chapter 4 (UC11–UC14), working
+  against the server (js/api.js):
+    UC11 Manage User Accounts — activate / deactivate / delete
+    UC12 Manage Categories and Occasions (+ the style mapping)
+    UC13 Manage Matching Rules — the engine's points + threshold
+    UC14 View System Reports — system-wide totals
+  Only accounts with the administrator role can open this page;
+  the server enforces the same check on every admin endpoint.
+============================================================ -->
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SmartWardrobe — Administrator</title>
+  <meta name="description" content="Administrator: manage user accounts, categories, occasions, matching rules and view system reports." />
+  <link rel="stylesheet" href="css/style.css" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,wght@0,600;0,800;1,600&family=Inter:wght@400;600;700;800&display=swap" rel="stylesheet" />
+</head>
+<body>
+
+  <header class="navbar">
+    <div class="shell nav-inner">
+      <a class="logo" href="index.html">Smart<span>Wardrobe</span></a>
+      <nav class="nav-links" id="navLinks">
+        <a href="index.html">Home</a>
+        <a href="dashboard.html">Dashboard</a>
+        <a href="closet.html">My Closet</a>
+        <a href="style.html">Style This Item</a>
+        <a href="outfits.html">Saved Outfits</a>
+        <a href="insights.html">Insights</a>
+        <a href="preferences.html">Preferences</a>
+        <a href="admin.html" aria-current="page"><strong>Admin</strong></a>
+      </nav>
+      <div class="nav-actions">
+        <span class="live-pill" id="livePill">—</span>
+        <a class="btn btn-outline" id="authLink" href="login.html">Log in</a>
+        <button class="menu-btn" id="menuBtn" aria-label="Open menu">Menu</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="shell">
+    <section class="page-head">
+      <p class="eyebrow">ADMINISTRATOR • UC11–UC14</p>
+      <h1>System administration.</h1>
+      <p class="lead">User accounts, the categories and occasions the system offers, the matching rules the recommendation engine scores with, and system-wide reports. Changes apply immediately — no code changes needed.</p>
+    </section>
+
+    <section class="panel" id="deniedBox" hidden>
+      <h2>Administrators only</h2>
+      <p class="muted">This page belongs to the Administrator actor (Chapter 4, UC11–UC14). Your account is a regular user account, so the server will not release any administration data to it.</p>
+      <p><a class="btn btn-terracotta" href="index.html">Back to Home</a></p>
+    </section>
+
+    <div id="adminContent" hidden>
+      <section class="panel">
+        <h2>System reports <span class="muted">(UC14)</span></h2>
+        <div class="stat-row" id="reportStats"><!-- filled by js/admin.js --></div>
+        <p class="muted" id="reportFeedback"></p>
+        <h3>Most recent accounts</h3>
+        <div id="recentUsers"></div>
+      </section>
+
+      <section class="panel">
+        <h2>User accounts <span class="muted">(UC11)</span></h2>
+        <p class="muted">Deactivating an account stops it signing in (its wardrobe is kept). Deleting removes the account and everything in it. Passwords are never shown — they are stored hashed, and administrators cannot open a user's personal wardrobe.</p>
+        <div id="usersTable"></div>
+        <p class="muted" id="usersMsg" role="status"></p>
+      </section>
+
+      <section class="panel">
+        <h2>Categories <span class="muted">(UC12)</span></h2>
+        <p class="muted">One category per line. Top, Bottom and Shoes must always stay on the list — outfits are built from those three. Changes appear in My Closet straight away.</p>
+        <label>Categories
+          <textarea id="setCategories" rows="6"></textarea>
+        </label>
+      </section>
+
+      <section class="panel">
+        <h2>Occasions and suitable styles <span class="muted">(UC12)</span></h2>
+        <p class="muted">For each occasion, tick the styles that suit it — this mapping is what the recommendation engine scores against. Changes appear on Style This Item straight away.</p>
+        <div id="occRows"><!-- filled by js/admin.js --></div>
+        <div class="feedback-row">
+          <button class="chip" type="button" id="addOccasionBtn">+ Add an occasion</button>
+        </div>
+      </section>
+
+      <section class="panel">
+        <h2>Matching rules <span class="muted">(UC13)</span></h2>
+        <p class="muted">The points the rule-based recommendation engine scores with, and the number of days after which an item counts as underused. The designed defaults are: occasion 2, underused 30 days / 1 point, preference 1, liked 1, rejected penalty 1.</p>
+        <div class="add-form">
+          <label>Style suits the occasion (points)
+            <input type="number" id="rule_occasion_points" min="0" max="10" step="1" />
+          </label>
+          <label>Underused threshold (days not worn)
+            <input type="number" id="rule_underused_days" min="1" max="365" step="1" />
+          </label>
+          <label>Underused bonus (points)
+            <input type="number" id="rule_underused_points" min="0" max="10" step="1" />
+          </label>
+          <label>Preferred style / fit / colour (points each)
+            <input type="number" id="rule_preference_points" min="0" max="10" step="1" />
+          </label>
+          <label>Similar to a liked outfit (points)
+            <input type="number" id="rule_liked_points" min="0" max="10" step="1" />
+          </label>
+          <label>In a rejected outfit (penalty points)
+            <input type="number" id="rule_rejected_penalty" min="0" max="10" step="1" />
+          </label>
+        </div>
+        <div class="feedback-row">
+          <button class="btn btn-terracotta" type="button" id="saveSettingsBtn">Save categories, occasions and rules</button>
+        </div>
+        <p class="muted" id="settingsMsg" role="status"></p>
+      </section>
+    </div>
+  </main>
+
+  <footer class="shell footer">
+    <p class="muted">SmartWardrobe — A Web-Based Smart Wardrobe System • Finlay Onyango (226889), Strathmore Institute</p>
+  </footer>
+
+  <script src="js/api.js"></script>
+  <script src="js/store.js"></script>
+  <script src="js/admin.js"></script>
+</body>
+</html>

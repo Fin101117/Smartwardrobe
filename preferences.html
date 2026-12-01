@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<!-- ============================================================
+  SmartWardrobe — Preferences + Fit Profile (UC7)
+  A Web-Based Smart Wardrobe System
+  Finlay Onyango (226889) | Strathmore Institute, DBIT EC
+
+  What this page does:
+  - Preferred colours / styles / fits (checkboxes)
+  - Avoid: items to exclude from outfit completion
+  - Fit profile: VOLUNTARY, all-optional, default "Prefer not to say"
+
+  Rule: preferences NEVER override availability. The Clean-only
+  filter runs first; preferences only rank + explain the
+  remaining Clean candidates in Style This Item.
+  Data: the server (PHP API + MySQL) via js/api.js.
+  Full system: GET/PUT /api/preferences -> Preference table.
+============================================================ -->
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SmartWardrobe — Preferences</title>
+  <meta name="description" content="Set your preferred colours, styles, fits, items to avoid, and voluntary fit profile." />
+  <link rel="stylesheet" href="css/style.css" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,wght@0,600;0,800;1,600&family=Inter:wght@400;600;700;800&display=swap" rel="stylesheet" />
+</head>
+<body>
+
+  <header class="navbar">
+    <div class="shell nav-inner">
+      <a class="logo" href="index.html">Smart<span>Wardrobe</span></a>
+      <nav class="nav-links" id="navLinks">
+        <a href="index.html">Home</a>
+        <a href="dashboard.html">Dashboard</a>
+        <a href="closet.html">My Closet</a>
+        <a href="style.html">Style This Item</a>
+        <a href="outfits.html">Saved Outfits</a>
+        <a href="insights.html">Insights</a>
+        <a href="preferences.html" aria-current="page"><strong>Preferences</strong></a>
+      </nav>
+      <div class="nav-actions">
+        <span class="live-pill" id="livePill">—</span>
+        <a class="btn btn-outline" id="authLink" href="login.html">Log in</a>
+        <button class="menu-btn" id="menuBtn" aria-label="Open menu">Menu</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="shell">
+    <section class="page-head">
+      <p class="eyebrow">PREFERENCES • UC7 • PREFERENCE</p>
+      <h1>Make suggestions feel like you.</h1>
+      <p class="lead">Tell SmartWardrobe what you like — and what to avoid. Preferences rank the Clean items; they never bring back an item that is Worn, In Laundry or Unavailable.</p>
+    </section>
+
+    <form id="prefsForm" class="auth-wrap">
+      <div class="auth-card">
+        <h2>Your preferences</h2>
+
+        <h3>Preferred colours</h3>
+        <div class="check-grid" id="colourChecks"><!-- filled by js/preferences.js --></div>
+        <label>Add a colour
+          <input type="text" id="customColour" placeholder="e.g. Beige" />
+        </label>
+
+        <h3 style="margin-top:20px">Preferred styles</h3>
+        <div class="check-grid" id="styleChecks"></div>
+
+        <h3 style="margin-top:20px">Preferred fits</h3>
+        <div class="check-grid" id="fitChecks"></div>
+
+        <h3 style="margin-top:20px">Items to avoid</h3>
+        <p class="muted">Avoided items are excluded from outfit completion but listed in the excluded list, same as non-Clean items.</p>
+        <div class="check-grid" id="avoidChecks"></div>
+
+        <h3 style="margin-top:20px">Fit profile (voluntary)</h3>
+        <p class="muted">Optional. Leave as "Prefer not to say" if you would rather skip it — empty breaks nothing.</p>
+        <label>Preferred fit silhouette
+          <select id="fitProfile">
+            <option value="">Prefer not to say / Skip</option>
+            <option value="Relaxed">Relaxed</option>
+            <option value="Regular">Regular</option>
+            <option value="Slim">Slim</option>
+            <option value="Oversized">Oversized</option>
+          </select>
+        </label>
+
+        <div class="feedback-row">
+          <button class="btn btn-terracotta" type="submit">Save preferences →</button>
+          <button class="btn btn-outline" id="clearBtn" type="button">Clear / Reset</button>
+        </div>
+        <p class="small-note" id="prefsMsg" aria-live="polite"></p>
+      </div>
+
+      <aside class="auth-side">
+        <h3>How this changes Style This Item</h3>
+        <p class="explain" id="previewText">Save preferences to see the preview.</p>
+        <ul class="checklist">
+          <li>Clean-only filter runs first — always</li>
+          <li>+1 if style matches your preferred styles</li>
+          <li>+1 if fit matches your preferred fits</li>
+          <li>+1 if colour matches your preferred colours</li>
+          <li>Avoided items excluded, listed as excluded</li>
+        </ul>
+        <a class="btn btn-dark" href="style.html">Try Style This Item →</a>
+      </aside>
+    </form>
+  </main>
+
+  <footer class="footer">
+    <div class="shell footer-inner">
+      <a class="logo" href="index.html">Smart<span>Wardrobe</span></a>
+      <p>IS Project • Finlay Onyango (226889) • Strathmore Institute • DBIT EC • Supervisor: Mr. Jude Mido</p>
+    </div>
+  </footer>
+
+  <script src="js/api.js"></script>
+  <script src="js/store.js"></script>
+  <script src="js/preferences.js"></script>
+</body>
+</html>
